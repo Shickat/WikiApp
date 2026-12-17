@@ -1,12 +1,12 @@
 const urls = [
     'https://shickat.online',
-    'https://shickat20920.pages.dev',
-    'https://wikishickat.pages.dev/',
-    'https://44da93ed.shickat20920.pages.dev',
-    'https://0a3fc621.wikishickat.pages.dev',
     'https://shickat.blog',
+    'https://wikishickat.pages.dev/',
+    'https://shickat20920.pages.dev',
     'https://shickatblog.pages.dev/',
-    'https://4e0a1c60.shickatblog.pages.dev'
+    'https://4c14f7b5.shickat20920.pages.dev',
+    'https://e51a0ad8.wikishickat.pages.dev',
+    'https://b0349094.shickatblog.pages.dev'
 ];
 
 const timeout = 5000; // 5 segundos de timeout
