@@ -4,7 +4,7 @@ const urls = [
     'https://wikishickat.pages.dev/',
     'https://shickat20920.pages.dev',
     'https://shickatblog.pages.dev/',
-    'https://shickat.netlify.app/'
+    'https://shickat.netlify.app/',
     'https://6abb2fd9.shickat20920.pages.dev',
     'https://7462cb66.wikishickat.pages.dev',
     'https://7d3c30b4.shickatblog.pages.dev'
