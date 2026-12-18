@@ -4,9 +4,10 @@ const urls = [
     'https://wikishickat.pages.dev/',
     'https://shickat20920.pages.dev',
     'https://shickatblog.pages.dev/',
-    'https://612b59c3.shickat20920.pages.dev',
-    'https://9ff6fd87.wikishickat.pages.dev',
-    'https://64376e83.shickatblog.pages.dev'
+    'https://shickat.netlify.app/'
+    'https://6abb2fd9.shickat20920.pages.dev',
+    'https://7462cb66.wikishickat.pages.dev',
+    'https://7d3c30b4.shickatblog.pages.dev'
 ];
 
 const timeout = 5000; // 5 segundos de timeout
