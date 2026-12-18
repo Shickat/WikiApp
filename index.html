@@ -4,24 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redireccionador - WikiShickat</title>
-    <link rel="stylesheet" href="styles.css">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .catch(error => console.warn('No se pudo activar la carga sin caché', error));
+      }
+    </script>
+    <style id="theme">body { background: #090f19; color: #f3f7ff; } .card { visibility: hidden; }</style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="spinner"></div>
-            <h1>Buscando mejor conexión...</h1>
-            <p id="status">Verificando disponibilidad de servidores</p>
-            <div class="progress-container">
-                <div id="progress-bar" class="progress-bar"></div>
-            </div>
-            <p id="current-server" class="current-server"></p>
-        </div>
-    </div>
+  <main class="card">
+    <svg class="loading-mark" viewBox="0 0 30 26" aria-hidden="true">
+      <defs>
+        <linearGradient id="loading-color" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="var(--accent)"/>
+          <stop offset="1" stop-color="var(--live)"/>
+        </linearGradient>
+      </defs>
+      <path transform="translate(6 1) skewX(-12)" fill="url(#loading-color)"
+        d="M23 0 21 6H8L7 9H17Q24 9 23 15L22 19Q21 24 15 24H0L2 18H15L16 15H6Q-1 15 0 9L1 5Q2 0 8 0Z"/>
+    </svg>
+    <h1 id="access-title">Buscando la mejor conexión…</h1>
+    <div class="loading-bar" role="progressbar" aria-labelledby="access-title"></div>
+    <p id="status" role="status"></p>
+  </main>
+  <script type="module">
+    async function download(path) {
+      const response = await fetch(path, { cache: 'no-store' });
+      if (!response.ok) throw new Error(path + ' HTTP ' + response.status);
+      return response.text();
+    }
 
-    <script src="script.js?v=5"></script>
+    async function start() {
+      const [css, js] = await Promise.all([download('./styles.css'), download('./script.js')]);
+      document.getElementById('theme').textContent = css;
+      const source = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+      try {
+        await import(source);
+      } finally {
+        URL.revokeObjectURL(source);
+      }
+    }
+
+    start().catch(error => {
+      console.error(error);
+      document.getElementById('theme').textContent = '.loading-mark { width: 68px }';
+      document.getElementById('status').textContent = 'No se pudo cargar WikiApp. Vuelve a intentarlo.';
+    });
+  </script>
 </body>
 </html>
-
-
-

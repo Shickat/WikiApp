@@ -1,132 +1,94 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    height: 100%;
-}
-
+* { box-sizing: border-box; }
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
-
-.container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  --bg: #090f19;
+  --line: #253348;
+  --text: #f3f7ff;
+  --muted: #9eafc6;
+  --accent: #82bfff;
+  --live: #54dfc2;
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  background: radial-gradient(ellipse 500px 360px at center, rgba(84, 223, 194, .07), transparent), var(--bg);
 }
 
 .card {
-    background: white;
-    border-radius: 20px;
-    padding: 50px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    text-align: center;
-    max-width: 500px;
-    width: 100%;
-    animation: slideIn 0.5s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px 20px;
+  text-align: center;
 }
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.card::after { content: ''; margin-bottom: auto; }
+.loading-mark {
+  flex: none;
+  width: clamp(68px, 7vw, 106px);
+  margin: auto 0 0;
+  filter: drop-shadow(0 6px 20px color-mix(in srgb, var(--accent) 25%, transparent));
 }
-
-.spinner {
-    width: 50px;
-    height: 50px;
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #667eea;
-    border-radius: 50%;
-    margin: 0 auto 30px;
-    animation: spin 1s linear infinite;
+#access-title {
+  max-width: 22em;
+  margin: 24px 0 0;
+  font-size: clamp(19px, 1.6vw, 30px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+.loading-bar {
+  flex: none;
+  width: clamp(200px, 19vw, 340px);
+  height: 5px;
+  margin-top: 20px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
 }
-
-h1 {
-    color: #333;
-    margin-bottom: 10px;
-    font-size: 24px;
+.loading-bar::before {
+  content: '';
+  display: block;
+  width: 52%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--live));
+  animation: start-loading .3s ease-out;
 }
-
-p {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 20px;
+@keyframes start-loading { from { width: 0; } }
+.searching .loading-bar::before {
+  width: 92%;
+  transition: width 2s cubic-bezier(.1,.8,.2,1);
 }
-
-.progress-container {
-    width: 100%;
-    height: 6px;
-    background: #e0e0e0;
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 20px 0;
+.ready .loading-bar::before {
+  width: 100%;
+  animation: none;
+  transition: width .1s ease-out;
 }
-
-.progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-    width: 10%;
-    animation: progress 2s ease-in-out infinite;
+#status {
+  max-width: 42ch;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  color: var(--muted);
 }
-
-@keyframes progress {
-    0% {
-        width: 10%;
-    }
-    50% {
-        width: 90%;
-    }
-    100% {
-        width: 10%;
-    }
+.servers {
+  width: min(100%, 380px);
+  margin-top: 20px;
 }
-
-.current-server {
-    font-size: 12px;
-    color: #999;
-    margin-top: 20px;
-    font-style: italic;
+.servers a {
+  display: block;
+  margin: 8px 0;
+  padding: 12px;
+  background: #19273b;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
 }
-
-/* Estilos para pantallas pequeñas */
-@media (max-width: 600px) {
-    .card {
-        padding: 30px 20px;
-    }
-
-    h1 {
-        font-size: 20px;
-    }
-
-    .spinner {
-        width: 40px;
-        height: 40px;
-    }
+.servers a:hover, .servers a:focus {
+  background: var(--accent);
+  color: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card .loading-bar::before { animation: none; transition: none; }
 }
